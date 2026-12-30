@@ -18,7 +18,7 @@
   const SESSION_KEY = "ermal_portfolio_visit_notified";
 
   // Ne rien envoyer tant que le Worker n'est pas configuré.
-  if (!VISIT_ENDPOINT || VISIT_ENDPOINT.includes("https://ermal-portfolio-notifications.ermalizeqo.workers.dev/visit")) return;
+  if (!VISIT_ENDPOINT || VISIT_ENDPOINT.includes("YOUR-WORKER-NAME")) return;
 
   // Respecter la préférence Do Not Track lorsqu'elle est activée.
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
