@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" role="img" aria-labelledby="title">
+<title id="title">CryptoHack</title>
+<path d="M30 5 54 19v26L30 59 6 45V19Z" fill="#f0eaff" stroke="#7251b5" stroke-width="3"/>
+<path d="M23 29a8 8 0 1 1 14 5l-3 3v7h-8v-7l-3-3" fill="none" stroke="#7251b5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="41" fill="#17242b" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" letter-spacing="-1"><tspan fill="#7251b5">Crypto</tspan><tspan>Hack</tspan></text>
+</svg>

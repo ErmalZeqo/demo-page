@@ -3,491 +3,1367 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ermal ZEQO | Portfolio</title>
-  <meta name="description" content="Portfolio personnel" />
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#f5f5f1" />
+  <meta name="description" content="Portfolio d'Ermal ZEQO — cybersécurité, audits, gestion des risques SSI, cryptographie et projets informatiques." />
+  <title>Ermal ZEQO — Portfolio cybersécurité</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f5f5f1;
+      --white: #fff;
+      --ink: #19252d;
+      --muted: #65727a;
+      --line: #dfe4e1;
+      --teal: #176d68;
+      --teal-dark: #10534f;
+      --teal-soft: #e4f0ed;
+      --navy: #14272f;
+      --navy-soft: #203a43;
+      --max: 1160px;
+      --radius: 18px;
+      --shadow: 0 18px 48px rgba(20, 39, 47, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.7 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    button { font: inherit; }
+    ::selection { color: #fff; background: var(--teal); }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .mono, .eyebrow, .section-kicker, .project-index, .project-meta, .skill-number, .cert-meta, .section-count { font-family: 'IBM Plex Mono', monospace; }
+    .skip-link { position: absolute; top: -48px; left: 16px; z-index: 100; padding: 9px 13px; color: white; background: var(--navy); border-radius: 8px; }
+    .skip-link:focus { top: 12px; }
+
+    /* Header and navigation — organisation close to the reference portfolio */
+    .site-header { position: sticky; top: 0; z-index: 30; background: rgba(245,245,241,.91); border-bottom: 1px solid rgba(223,228,225,.9); backdrop-filter: blur(16px); }
+    .nav-wrap { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; letter-spacing: -.055em; white-space: nowrap; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; color: white; background: var(--navy); border-radius: 9px; font: 11px 'IBM Plex Mono', monospace; }
+    .brand-name span { color: var(--teal); }
+    .nav-links { display: flex; align-items: center; gap: 25px; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: #58666c; font-size: 11px; font-weight: 800; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible, .nav-links .nav-contact { color: var(--teal); }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); cursor: pointer; }
+
+    /* Hero */
+    .hero { padding: 84px 0 72px; overflow: hidden; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(290px,.85fr); align-items: center; gap: 58px; }
+    .hero-grid::before, .hero-grid::after { content: ''; position: absolute; z-index: 0; right: -200px; top: -170px; width: 490px; height: 490px; border: 1px solid #dbe4df; border-radius: 50%; pointer-events: none; }
+    .hero-grid::after { right: -125px; top: -95px; width: 340px; height: 340px; }
+    .hero-copy, .hero-visual { position: relative; z-index: 1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 15px; border: 1px solid #c7e5dc; border-radius: 999px; color: var(--teal-dark); background: #eff9f5; font-size: 12px; font-weight: 700; line-height: 1.2; }
+    .hero-badge .meta-dot { width: 8px; height: 8px; box-shadow: 0 0 0 4px rgba(23,109,104,.10); }
+    h1 { max-width: 760px; margin: 27px 0 12px; color: var(--navy); font-size: clamp(54px, 6.4vw, 82px); line-height: 1.02; letter-spacing: -.075em; font-weight: 800; }
+    h1 span { color: var(--teal); }
+    .hero-role { margin: 0 0 23px; color: var(--teal); font-size: clamp(22px, 2.5vw, 31px); line-height: 1.2; letter-spacing: -.045em; font-weight: 800; }
+    .hero-lead { max-width: 650px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 27px; }
+    .button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid transparent; border-radius: 9px; font-size: 11px; font-weight: 800; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: white; background: var(--teal); }
+    .button-primary:hover { background: var(--teal-dark); }
+    .button-secondary { border-color: var(--line); background: white; color: var(--ink); }
+    .button-secondary:hover { border-color: #a7c5bc; }
+    .arrow { font-size: 16px; line-height: 1; }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; margin-top: 27px; color: #52616a; font-size: 13px; font-weight: 700; }
+    .hero-meta span, .hero-meta a { display: inline-flex; align-items: center; gap: 9px; padding: 0 18px; min-height: 22px; }
+    .hero-meta span:first-child { padding-left: 0; }
+    .hero-meta span + span, .hero-meta a { border-left: 1px solid #d4ddda; }
+    .hero-meta a { transition: color .2s ease; }
+    .hero-meta a:hover { color: var(--teal); }
+    .meta-icon { color: var(--teal); font-size: 16px; line-height: 1; font-weight: 800; }
+    .meta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+    .hero-visual { min-height: 330px; display: flex; align-items: stretch; }
+    .profile-panel { width: 100%; align-self: center; padding: 23px; border-radius: 17px; color: white; background: var(--navy); box-shadow: 0 22px 55px rgba(20,39,47,.16); }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid rgba(255,255,255,.13); }
+    .panel-dots { display: flex; gap: 6px; }
+    .panel-dots i { width: 7px; height: 7px; border-radius: 50%; background: #68858a; }
+    .panel-label { color: #a6bbba; font: 9px 'IBM Plex Mono', monospace; letter-spacing: .1em; }
+    .panel-command { margin: 20px 0 13px; color: #79cbb7; font: 11px 'IBM Plex Mono', monospace; }
+    .domain-list { display: grid; gap: 12px; }
+    .domain-row { display: grid; grid-template-columns: 27px 1fr; gap: 9px; color: #d5e1df; font-size: 11px; }
+    .domain-row b { color: #80cbbb; font: 10px 'IBM Plex Mono', monospace; }
+    .panel-bottom { margin: 20px 0 0; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.13); color: #91a9aa; font-size: 10px; }
+
+    /* Shared section layout */
+    section.page-section { padding: 76px 0; }
+    section.tinted { background: #ecefeb; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 30px; }
+    .section-heading > div { max-width: 730px; }
+    .section-kicker { margin: 0 0 7px; color: var(--teal); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .section-title { margin: 0; color: var(--ink); font-size: clamp(30px, 4vw, 42px); line-height: 1.15; letter-spacing: -.065em; font-weight: 800; }
+    .section-intro { max-width: 680px; margin: 11px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .section-count { color: #9ba7a3; font-size: 10px; white-space: nowrap; }
+    .subsection-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 40px 0 18px; }
+    .subsection-head h3 { margin: 0; font-size: 20px; letter-spacing: -.045em; }
+    .subsection-head p { margin: 0; color: var(--muted); font-size: 10px; }
+    .subsection-line { height: 1px; flex: 1; background: var(--line); }
+
+    /* Project cards */
+    .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+    .project-card { display: flex; flex-direction: column; min-height: 292px; padding: 23px; border: 1px solid var(--line); border-radius: 14px; background: white; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .project-card:hover { transform: translateY(-3px); border-color: #c4d6d0; box-shadow: var(--shadow); }
+    .project-card.featured { grid-column: 1 / -1; min-height: 250px; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(230px,.9fr); gap: 25px; align-items: center; padding: 28px; background: linear-gradient(120deg,#fff 0%,#f1f7f3 100%); border-color: #d3e1db; }
+    .project-index { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .project-index::before { content: ''; width: 17px; height: 1px; background: currentColor; }
+    .project-card h3 { margin: 15px 0 8px; font-size: 17px; line-height: 1.4; letter-spacing: -.04em; }
+    .project-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.9; }
+    .project-meta { display: block; margin-top: 11px; color: #8c9996; font-size: 9px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 19px; }
+    .chip { display: inline-flex; min-height: 23px; align-items: center; padding: 2px 8px; border: 1px solid #e1e9e4; border-radius: 5px; color: #4d6c65; background: #f5f8f5; font: 9px 'IBM Plex Mono', monospace; }
+    .project-action { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--teal); font-size: 10px; font-weight: 800; }
+    .project-action span { font-size: 15px; transition: transform .2s ease; }
+    .project-action:hover span { transform: translateX(4px); }
+    .project-visual { min-height: 174px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; border-radius: 11px; color: white; background: var(--navy); overflow: hidden; }
+    .visual-label { color: #92b8af; font: 9px 'IBM Plex Mono', monospace; letter-spacing: .1em; }
+    .visual-title { margin: 12px 0; font-size: 23px; line-height: 1.18; letter-spacing: -.06em; font-weight: 800; }
+    .visual-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .visual-tags span { padding: 4px 7px; border: 1px solid rgba(255,255,255,.17); border-radius: 4px; color: #c6d9d4; font: 8px 'IBM Plex Mono', monospace; }
+    .report-card { min-height: 275px; color: white; border-color: var(--navy); background: var(--navy); }
+    .report-card .project-index { color: #8dd2c0; }
+    .report-card h3 { color: white; }
+    .report-card p { color: #b9c8c7; }
+    .report-card .chip { border-color: rgba(255,255,255,.16); color: #c3d9d2; background: rgba(255,255,255,.07); }
+    .report-card .project-action { color: #8dd2c0; }
+    .crypto-card { background: linear-gradient(145deg,#fff 0%,#f6f5ed 100%); }
+    .crypto-mark { display: grid; width: 40px; height: 40px; place-items: center; margin-bottom: 10px; border-radius: 10px; color: var(--teal); background: var(--teal-soft); font: 17px 'IBM Plex Mono', monospace; }
+    .other-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+    .other-grid .project-card { min-height: 250px; padding: 19px; }
+    .other-grid .project-card h3 { font-size: 14px; }
+    .other-grid .project-card p { font-size: 10px; }
+
+    /* Education */
+    .timeline { position: relative; display: grid; gap: 12px; }
+    .education-card { display: grid; grid-template-columns: 145px 1fr; gap: 27px; padding: 23px 25px; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    .education-date { color: var(--teal); font: 10px 'IBM Plex Mono', monospace; }
+    .education-logos { display: flex; align-items: center; gap: 8px; margin-top: 13px; }
+    .education-logos img { width: auto; max-width: 64px; height: 26px; object-fit: contain; }
+    .education-logos img + img { max-width: 58px; }
+    .education-content h3 { margin: 0 0 2px; font-size: 15px; letter-spacing: -.03em; }
+    .education-location { margin: 0 0 8px; color: #8a969a; font-size: 10px; }
+    .education-content p { margin: 4px 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .education-content strong { color: var(--ink); }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+    .skill-card { min-height: 166px; padding: 21px; border: 1px solid var(--line); border-radius: 13px; background: white; transition: transform .2s ease, box-shadow .2s ease; }
+    .skill-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .skill-number { color: #94a19d; font-size: 9px; }
+    .skill-card h3 { margin: 15px 0 7px; font-size: 13px; letter-spacing: -.03em; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.9; }
+
+    /* Certifications — issuer, date and credential reference */
+    .cert-group { margin-top: 30px; }
+    .cert-group:first-of-type { margin-top: 0; }
+    .cert-group-heading { display: flex; align-items: center; gap: 13px; margin: 0 0 15px; }
+    .cert-group-heading h3 { margin: 0; font-size: 17px; letter-spacing: -.04em; }
+    .cert-group-heading span { color: #8c9996; font: 9px 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .cert-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .cert-card { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 14px; min-height: 142px; padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: white; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .cert-card:hover { transform: translateY(-2px); border-color: #c4d6d0; box-shadow: var(--shadow); }
+    .cert-logo { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid #e8ece8; border-radius: 10px; background: #fbfcfa; overflow: hidden; color: var(--teal); font: 10px 'IBM Plex Mono', monospace; font-weight: 500; }
+    .cert-logo img { max-width: 38px; max-height: 38px; object-fit: contain; }
+    .cert-copy { min-width: 0; }
+    .cert-copy h3 { margin: 0; font-size: 11px; line-height: 1.55; }
+    .cert-issuer { margin: 3px 0 8px; color: var(--muted); font-size: 10px; }
+    .cert-meta { display: inline-flex; margin: 0 0 8px; padding: 4px 7px; border-radius: 4px; color: var(--teal-dark); background: var(--teal-soft); font-size: 8px; }
+    .cert-description { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.75; }
+    .cert-id { margin: 7px 0 0; color: #87938f; font: 8px/1.6 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+    .cert-links { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 13px; }
+    .inline-link { display: inline-block; color: var(--teal); font-size: 9px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Certifications: category filters inspired by the supplied reference */
+    .certifications-section { background: #fff !important; }
+    .certifications-section .container { width: min(1336px, calc(100% - 48px)); }
+    .certifications-section .section-heading { display: block; margin-bottom: 0; }
+    .certifications-section .section-kicker {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 17px;
+      color: #2859d6; font-size: 10px; font-weight: 700; letter-spacing: .14em;
+    }
+    .certifications-section .section-kicker::before {
+      content: ''; display: inline-block; width: 27px; height: 2px; background: currentColor;
+    }
+    .certifications-section .section-title {
+      color: #10213e; font-size: clamp(31px, 3.3vw, 43px); letter-spacing: -.065em;
+    }
+    .cert-filter-list { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 25px; }
+    .cert-filter {
+      display: inline-flex; min-height: 43px; align-items: center; justify-content: center;
+      padding: 0 17px; border: 1px solid #dfe3e9; border-radius: 999px;
+      color: #4d5b6e; background: #fff; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .cert-filter:hover { border-color: #aeb9ca; transform: translateY(-1px); }
+    .cert-filter[aria-pressed="true"] { border-color: #10213e; color: #fff; background: #10213e; }
+    .certifications-section .cert-grid { margin-top: 31px; }
+    .cert-card[hidden] { display: none !important; }
+    .cert-empty-state { margin: 28px 0 0; padding: 24px; border: 1px dashed #d7dde6; border-radius: 14px; color: #697689; background: #fafbfd; font-size: 12px; }
+    .certifications-section .cert-links { margin-top: 30px; }
+
+    /* CV and contact footer */
+    .cv-panel { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 25px 28px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .cv-info { display: flex; align-items: center; gap: 14px; }
+    .cv-icon { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border-radius: 11px; color: var(--teal); background: var(--teal-soft); font: 11px 'IBM Plex Mono',monospace; }
+    .cv-panel h3 { margin: 0 0 4px; font-size: 14px; }
+    .cv-panel p { margin: 0; color: var(--muted); font-size: 10px; }
+    .contact-section { padding: 66px 0 0 !important; color: #fff; background: #174f46; }
+    .contact-section .container { width: min(1220px, calc(100% - 48px)); }
+    .contact-main { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(320px,.85fr); gap: 60px; padding: 0 0 58px; }
+    .contact-copy { max-width: 560px; }
+    .contact-kicker { display: flex; align-items: center; gap: 11px; margin: 0 0 15px; color: #b9dcd0; font: 700 11px/1.5 'IBM Plex Mono',monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-kicker::before { content: ''; width: 27px; height: 2px; background: #b9dcd0; }
+    .contact-title { margin: 0 0 14px; color: #fff; font-size: clamp(34px, 4vw, 46px); line-height: 1.12; letter-spacing: -.055em; }
+    .contact-description { max-width: 520px; margin: 0; color: #d0e4dc; font-size: 15px; line-height: 1.75; }
+    .contact-cv { display: inline-flex; min-height: 51px; align-items: center; gap: 12px; margin-top: 25px; padding: 0 21px; border: 1px solid #fff; border-radius: 10px; color: #174f46; background: #fff; font-size: 14px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .contact-cv:hover { transform: translateY(-2px); background: #eaf5f0; }
+    .contact-details { display: grid; align-content: start; gap: 19px; padding-top: 42px; }
+    .contact-detail { display: flex; align-items: center; gap: 13px; min-height: 27px; color: #ecf6f1; font-size: 14px; font-weight: 700; }
+    .contact-detail a { color: inherit; transition: color .2s ease; }
+    .contact-detail a:hover { color: #b8e2d1; }
+    .contact-detail-icon { display: inline-grid; width: 18px; flex: 0 0 18px; place-items: center; color: #d4e8e0; font-size: 17px; }
+    .email-detail { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .copy-email { display: inline-grid; width: 37px; height: 37px; place-items: center; margin-left: 3px; border: 1px solid rgba(220,240,231,.45); border-radius: 9px; color: #eff8f3; background: transparent; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+    .copy-email:hover { border-color: #fff; background: rgba(255,255,255,.09); }
+    .copy-email svg { width: 17px; height: 17px; }
+    .copy-feedback { color: #b8e2d1; font-size: 11px; font-weight: 600; }
+    footer { padding: 21px 0; color: #b8c8df; background: #174f46; font-size: 12px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 19px; border-top: 1px solid rgba(222,245,235,.22); }
+    .footer-inner p { margin: 0; }
+    .back-top { display: inline-flex; align-items: center; gap: 10px; color: #e0f0e9; font-weight: 700; }
+    .back-top:hover { color: #b8e2d1; }
+    @media (max-width: 960px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 10px; }
+      .hero-grid { gap: 30px; }
+      .other-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 32px,var(--max)); }
+      .nav-wrap { min-height: 66px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 66px; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 9px 16px 15px; border-bottom: 1px solid var(--line); background: rgba(245,245,241,.99); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { display: block; padding: 10px 7px; font-size: 12px; }
+      .hero { padding: 59px 0 53px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-grid::before { right: -270px; top: -160px; }
+      .hero-grid::after { right: -225px; top: -110px; }
+      h1 { font-size: clamp(44px,12vw,64px); }
+      .hero-lead { font-size: 15px; }
+      .hero-meta { gap: 12px 0; }
+      .hero-meta span, .hero-meta a { padding: 0 12px; }
+      .hero-visual { min-height: 0; }
+      .profile-panel { max-width: 560px; }
+      section.page-section { padding: 57px 0; }
+      .section-heading { align-items: flex-start; }
+      .section-count { display: none; }
+      .project-card.featured { grid-template-columns: 1fr; }
+      .project-visual { min-height: 145px; }
+      .project-grid, .cert-grid { grid-template-columns: 1fr; }
+      .contact-main { grid-template-columns: 1fr; gap: 22px; padding-bottom: 42px; }
+      .contact-details { padding-top: 0; gap: 16px; }
+      .education-card { grid-template-columns: 1fr; gap: 9px; padding: 20px; }
+      .education-logos { margin-top: 7px; }
+      .cv-panel { align-items: flex-start; flex-direction: column; }
+      .contact-section { padding-top: 52px !important; }
+      .contact-section .container { width: min(100% - 32px, 1220px); }
+      .contact-title { font-size: clamp(32px, 9vw, 40px); }
+      .contact-description { font-size: 14px; }
+      .footer-inner { align-items: flex-start; }
+    }
+    @media (max-width: 490px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .button { width: 100%; }
+      .hero-meta { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .hero-meta span, .hero-meta span:first-child, .hero-meta a { padding: 0; border-left: 0; }
+      .hero-badge { font-size: 11px; }
+      .other-grid, .skills-grid { grid-template-columns: 1fr; }
+      .subsection-head { align-items: flex-start; flex-wrap: wrap; }
+      .subsection-line { display: none; }
+      .cert-card { grid-template-columns: 42px minmax(0,1fr); padding: 15px; gap: 11px; }
+      .cert-logo { width: 42px; height: 42px; }
+      .project-card { padding: 19px; }
+      .project-card.featured { padding: 21px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+
+    /* Typography matched to the Youssef Bergam reference; existing colors and layout are preserved. */
+    :root { --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    body {
+      font-family: Manrope, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    h1, h2, h3, .brand {
+      font-family: Manrope, Arial, sans-serif;
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -.043em;
+    }
+    h1 {
+      margin: 24px 0 10px;
+      font-size: clamp(3.2rem, 5.75vw, 5.05rem);
+      line-height: 1.07;
+      letter-spacing: -.06em;
+    }
+    h2, .section-title {
+      font-size: clamp(2rem, 3.2vw, 2.85rem);
+      line-height: 1.14;
+      letter-spacing: -.043em;
+      font-weight: 700;
+    }
+    h3 { font-size: 1.42rem; line-height: 1.25; letter-spacing: -.033em; }
+    .brand { font-size: 1.17rem; letter-spacing: -.035em; }
+    .nav-links a { font-size: .9rem; font-weight: 700; }
+    .eyebrow, .section-kicker {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: .115em;
+    }
+    .hero-lead { font-size: 1.09rem; line-height: 1.68; }
+    .hero-meta { font-size: .88rem; font-weight: 400; }
+    .button { min-height: 53px; font-size: .965rem; font-weight: 700; border-radius: 11px; }
+    .section-intro { font-size: .965rem; line-height: 1.65; }
+    .section-count, .project-index, .project-meta, .skill-number,
+    .cert-group-heading span, .education-date {
+      font-family: var(--mono);
+      font-size: .75rem;
+    }
+    .subsection-head h3 { font-size: 1.3rem; letter-spacing: -.033em; }
+    .subsection-head p { font-size: .84rem; }
+    .project-card h3 { font-size: 1.42rem; line-height: 1.25; letter-spacing: -.033em; }
+    .project-card p { font-size: .965rem; line-height: 1.65; }
+    .project-meta { font-size: .8rem; }
+    .chip { font-size: .75rem; }
+    .project-action { font-size: .93rem; font-weight: 700; }
+    .visual-label, .visual-tags span { font-family: var(--mono); font-size: .75rem; }
+    .visual-title { font-size: 1.42rem; line-height: 1.25; letter-spacing: -.033em; font-weight: 700; }
+    .education-content h3 { font-size: 1.25rem; letter-spacing: -.033em; }
+    .education-location { font-size: .8rem; }
+    .education-content p { font-size: .965rem; line-height: 1.65; }
+    .skill-number { font-size: .75rem; }
+    .skill-card h3 { font-size: 1.3rem; letter-spacing: -.033em; }
+    .skill-card p { font-size: .965rem; line-height: 1.65; }
+    .cert-group-heading h3 { font-size: 1.3rem; letter-spacing: -.033em; }
+    .cert-group-heading span { font-size: .75rem; }
+    .cert-copy h3 { font-size: 1rem; line-height: 1.5; letter-spacing: -.02em; }
+    .cert-issuer { font-size: .9rem; }
+    .cert-meta { font-family: var(--mono); font-size: .8rem; }
+    .cert-description { font-size: .9rem; line-height: 1.65; }
+    .cert-id { font-family: var(--mono); font-size: .75rem; }
+    .cert-filter { font-size: .9rem; font-weight: 700; }
+    .cert-empty-state { font-size: .9rem; }
+    .inline-link { font-size: .9rem; font-weight: 700; }
+    .cv-panel h3 { font-size: 1rem; }
+    .cv-panel p { font-size: .9rem; }
+    .contact-description { font-size: .98rem; line-height: 1.7; }
+    .contact-detail { font-size: .94rem; }
+    .contact-cv { font-size: .94rem; }
+    footer { font-size: .86rem; }
+
+    @media (max-width: 1120px) {
+      .hero-lead { font-size: 1rem; }
+      .nav-links a { font-size: .84rem; }
+    }
+    @media (max-width: 960px) {
+      .nav-links a { font-size: .9rem; }
+      .project-card p, .skill-card p, .education-content p { font-size: .94rem; }
+    }
+    @media (max-width: 760px) {
+      h1 { font-size: clamp(2rem, 10.55vw, 4rem); margin: 19px 0 7px; }
+      h2, .section-title { font-size: clamp(1.7rem, 6.8vw, 2.2rem); }
+      .hero-lead { font-size: 1rem; line-height: 1.61; }
+      .eyebrow, .section-kicker { font-size: .71rem; }
+      .button { min-height: 49px; font-size: .86rem; }
+      .project-card h3 { font-size: 1.3rem; }
+      .project-card p, .skill-card p, .education-content p { font-size: .95rem; }
+      .subsection-head h3, .skill-card h3 { font-size: 1.3rem; }
+      .cert-filter { font-size: .82rem; }
+    }
+    @media (max-width: 490px) {
+      .brand { font-size: .98rem; }
+      .button { font-size: .82rem; }
+      .cert-filter { font-size: .82rem; }
+    }
+
+    /* Final visual corrections: consistent alignment and green accents. */
+    .certifications-section .container {
+      width: min(var(--max), calc(100% - 48px));
+    }
+    .certifications-section .section-kicker {
+      color: var(--teal);
+    }
+    .certifications-section .section-title {
+      color: var(--ink);
+    }
+    .cert-filter {
+      border-color: var(--line);
+      color: var(--muted);
+      background: var(--white);
+    }
+    .cert-filter:hover {
+      border-color: #a7c5bc;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+    }
+    .cert-filter[aria-pressed="true"] {
+      border-color: var(--teal);
+      color: #fff;
+      background: var(--teal);
+    }
+    .cert-empty-state {
+      border-color: #c7dbd3;
+      color: var(--muted);
+      background: #f5faf7;
+    }
+    .skills-grid {
+      align-items: stretch;
+      grid-auto-rows: 1fr;
+    }
+    .skill-card {
+      min-width: 0;
+      height: 100%;
+    }
+    @media (max-width: 490px) {
+      .skills-grid { grid-auto-rows: auto; }
+    }
+
+
+
+    /* Balanced skills grid: equal-width cards with consistent row heights. */
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      grid-auto-rows: 1fr;
+      width: 100%;
+    }
+    .skill-card {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    /* CTF competitions carousel — forest-green treatment. */
+    .ctf-section {
+      color: #f4f8f5;
+      background: #174f46;
+      overflow: hidden;
+    }
+    .ctf-section .section-kicker { color: #a9d9c7; }
+    .ctf-section .section-title { color: #fff; }
+    .ctf-section .section-intro { color: #d1e2db; }
+    .ctf-section .section-count { color: #a8c7bb; }
+    .ctf-carousel { width: 100%; }
+    .ctf-carousel-viewport { width: 100%; overflow: hidden; }
+    .ctf-slide { display: none; }
+    .ctf-slide.is-active {
+      display: block;
+      animation: ctf-slide-in .32s ease both;
+    }
+    @keyframes ctf-slide-in {
+      from { opacity: .35; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .ctf-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .ctf-card {
+      display: flex;
+      min-width: 0;
+      min-height: 362px;
+      flex-direction: column;
+      padding: 28px;
+      border-radius: 16px;
+    }
+    .ctf-main-card {
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.65);
+    }
+    .ctf-contribution-card {
+      color: #f4f8f5;
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .ctf-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .ctf-event-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 29px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #175548;
+      background: #e5f2eb;
+      font: 700 .77rem/1.3 Manrope, Arial, sans-serif;
+    }
+    .ctf-date {
+      color: #788781;
+      font: .75rem/1.4 var(--mono);
+    }
+    .ctf-card h3 {
+      margin: 0 0 11px;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      letter-spacing: -.04em;
+    }
+    .ctf-main-card h3 { color: #192c29; }
+    .ctf-card p {
+      margin: 0;
+      color: #63716c;
+      font-size: .94rem;
+      line-height: 1.75;
+    }
+    .ctf-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 24px;
+    }
+    .ctf-result {
+      display: flex;
+      min-height: 112px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px 17px;
+      border: 1px solid #dce9e1;
+      border-radius: 12px;
+      background: #f3f8f4;
+    }
+    .ctf-result span {
+      color: #61736a;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .ctf-result strong {
+      color: #175548;
+      font-size: 2.65rem;
+      line-height: 1;
+      letter-spacing: -.06em;
+    }
+    .ctf-result sup {
+      position: relative;
+      top: -.35em;
+      margin-left: 2px;
+      font-size: .38em;
+      letter-spacing: 0;
+    }
+    .ctf-overline {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: #a9d9c7;
+      font: 700 .73rem/1.4 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .ctf-contribution-card h3 { color: #fff; }
+    .ctf-contribution-card p { color: #d1e2db; }
+    .ctf-focus-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 19px;
+      border-top: 1px solid rgba(255,255,255,.17);
+    }
+    .ctf-focus-list span {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      color: #f0f6f2;
+      font-size: .86rem;
+      line-height: 1.55;
+    }
+    .ctf-focus-list b {
+      flex: 0 0 auto;
+      color: #a9d9c7;
+      font: .73rem var(--mono);
+    }
+    .ctf-inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      margin-top: auto;
+      padding-top: 20px;
+      color: #175548;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+    .ctf-contribution-card .ctf-inline-link { color: #a9d9c7; }
+    .ctf-categories {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 20px;
+    }
+    .ctf-categories-label {
+      color: #c0d8ce;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .ctf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ctf-chips span {
+      display: inline-flex;
+      min-height: 29px;
+      align-items: center;
+      padding: 4px 11px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      color: #f1f7f3;
+      background: rgba(255,255,255,.07);
+      font: .72rem/1.3 var(--mono);
+    }
+    .ctf-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .ctf-pagination { display: flex; align-items: center; gap: 8px; }
+    .ctf-dot, .ctf-arrow {
+      display: inline-grid;
+      place-items: center;
+      min-width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px;
+      color: #eaf3ee;
+      background: rgba(255,255,255,.07);
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .ctf-dot { font: .72rem var(--mono); }
+    .ctf-dot[aria-pressed="true"] {
+      color: #174f46;
+      background: #fff;
+      border-color: #fff;
+    }
+    .ctf-arrow { font-size: 1.15rem; }
+    .ctf-arrow:hover:not(:disabled), .ctf-dot:hover { transform: translateY(-2px); border-color: #b8d9cb; }
+    .ctf-arrow:disabled { opacity: .35; cursor: not-allowed; }
+    .ctf-counter { margin-left: auto; color: #c0d8ce; font: .72rem var(--mono); white-space: nowrap; }
+    .ctf-section button:focus-visible, .ctf-section a:focus-visible { outline: 2px solid #c4eedb; outline-offset: 4px; }
+    .certifications-section .section-heading { position: relative; }
+    .certifications-index {
+      position: absolute;
+      top: 4px;
+      right: 0;
+      color: #9ba7a3;
+      font: .72rem var(--mono);
+      letter-spacing: .06em;
+    }
+
+    @media (max-width: 760px) {
+      .ctf-grid { grid-template-columns: 1fr; }
+      .ctf-card { min-height: 0; padding: 23px; }
+      .ctf-results { margin-top: 22px; }
+      .certifications-index { position: static; display: block; margin-top: 12px; }
+    }
+    @media (max-width: 490px) {
+      .skills-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .ctf-results { grid-template-columns: 1fr 1fr; }
+      .ctf-card { padding: 19px; }
+      .ctf-result { min-height: 98px; padding: 12px; }
+      .ctf-result strong { font-size: 2.25rem; }
+      .ctf-controls { gap: 8px; }
+      .ctf-dot, .ctf-arrow { min-width: 34px; height: 34px; }
+      .ctf-pagination { gap: 5px; }
+      .ctf-counter { font-size: .65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ctf-slide.is-active { animation: none; }
+    }
+
+
+    /* Training platforms — placed immediately after the project showcase */
+    .platforms-section { padding: 34px 0 68px; background: var(--paper); border-top: 1px solid rgba(223,228,225,.75); }
+    .platforms-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .platforms-heading .section-kicker { margin-bottom: 6px; }
+    .platforms-title { margin: 0; color: var(--ink); font-size: clamp(22px, 2.8vw, 30px); line-height: 1.2; letter-spacing: -.055em; font-weight: 800; }
+    .platforms-count { color: #8c9996; font: 10px 'IBM Plex Mono', monospace; letter-spacing: .08em; white-space: nowrap; }
+    .platforms-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .platform-card { min-width: 0; min-height: 112px; display: grid; grid-template-rows: 1fr auto; gap: 10px; padding: 15px 16px 13px; border: 1px solid var(--line); border-radius: 13px; background: #fff; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .platform-card:hover { transform: translateY(-3px); border-color: #bfd5cc; box-shadow: var(--shadow); }
+    .platform-logo { height: 54px; display: flex; align-items: center; justify-content: flex-start; }
+    .platform-logo img { display: block; max-width: min(100%, 190px); max-height: 52px; width: auto; height: auto; object-fit: contain; }
+    .platform-logo-thm img { width: 54px; height: 54px; object-fit: contain; border-radius: 8px; }
+    .platform-card-name { color: var(--ink); font-size: 13px; font-weight: 800; letter-spacing: -.025em; }
+    .platform-arrow { position: absolute; right: 16px; bottom: 13px; color: var(--teal); font-size: 17px; transition: transform .2s ease; }
+    .platform-card { position: relative; padding-right: 38px; }
+    .platform-card:hover .platform-arrow { transform: translate(2px, -2px); }
+    @media (max-width: 960px) { .platforms-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 490px) { .platforms-section { padding: 28px 0 52px; } .platforms-grid { grid-template-columns: 1fr; gap: 9px; } .platform-card { min-height: 96px; } .platforms-count { display: none; } }
+  </style>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="logo">Ermal ZEQO<span>.</span></a>
-      <nav>
-        <ul class="nav-links">
+<body id="top">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Ermal ZEQO — Accueil"><span class="brand-mark">EZ</span><span class="brand-name">Ermal <span>ZEQO.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-navigation">☰</button>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links" id="main-navigation">
+          <li><a href="#top">Accueil</a></li>
+          <li><a href="#projects">Projets</a></li>
+          <li><a href="#competitions">Compétitions</a></li>
           <li><a href="#formation">Formation</a></li>
           <li><a href="#skills">Compétences</a></li>
-          <li><a href="#reports">Rapports SSI-ALT</a></li>
-          <li><a href="#projects">Projets</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact" class="nav-contact">Me contacter ↗</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div>
-          <div class="tag">Portfolio personnel</div>
-          <h1>Salut, moi c'est <span class="gradient">Ermal ZEQO</span></h1>
-          <p>
-            Je suis étudiant admis en Master Sécurité des Systèmes d’Information (SSI-ALT) à Sorbonne Université (ex. UPMC). Cette page présente les projets que j’ai réalisés au cours de mon parcours académique.
-          </p>
-          <div class="cta">
-            <a class="btn btn-primary" href="#projects">Voir mes projets</a>
-	    <a class="btn btn-secondary btn-github" href="https://github.com/ErmalZeqo" target="_blank">Mon GitHub</a>
+        <div class="hero-copy">
+          <div class="hero-badge"><i class="meta-dot"></i> Recherche d’alternance · Septembre 2027</div>
+          <h1 id="hero-title">Ermal ZEQO<span>.</span></h1>
+          <p class="hero-role">Spécialiste en cybersécurité</p>
+          <p class="hero-lead">Profil en informatique orienté cybersécurité, je développe mes compétences en audit de sécurité web, analyse de vulnérabilités, gestion des risques SSI et sécurité des systèmes. Ce portfolio présente mes projets, rapports techniques et participations à des compétitions CTF.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Voir mes projets <span class="arrow">↓</span></a>
+            <a class="button button-secondary" href="CV_Ermal%20ZEQO-3.pdf" target="_blank" rel="noopener noreferrer"><span class="arrow">⇩</span> Télécharger mon CV</a>
+          </div>
+          <div class="hero-meta">
+            <span><b class="meta-icon" aria-hidden="true">⌖</b> Île-de-France</span>
+            <span><b class="meta-icon" aria-hidden="true">◎</b> Français · English · Shqip</span>
+            <a href="https://www.linkedin.com/in/ermal-z/" target="_blank" rel="noopener noreferrer"><b class="meta-icon" aria-hidden="true">in</b> LinkedIn ↗</a>
           </div>
         </div>
-
-        <div class="hero-card">
-          <img class="hero-card" src="im/me.jpg">
+        <div class="hero-visual" aria-label="Domaines techniques">
+          <div class="profile-panel">
+            <div class="panel-top"><div class="panel-dots"><i></i><i></i><i></i></div><span class="panel-label">PROFILE_OVERVIEW</span></div>
+            <p class="panel-command">&gt; domaines --list</p>
+            <div class="domain-list">
+              <div class="domain-row"><b>01</b><span>Analyse de vulnérabilités</span></div>
+              <div class="domain-row"><b>02</b><span>Sécurité réseau &amp; système</span></div>
+              <div class="domain-row"><b>03</b><span>Gestion des risques SSI</span></div>
+              <div class="domain-row"><b>04</b><span>Cryptographie &amp; DevOps</span></div>
+            </div>
+            <p class="panel-bottom">Projets académiques · Laboratoires · Environnements autorisés</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="formation">
-  <div class="container">
-    <h2 class="section-title">Formation</h2>
-    
-
-    <div class="formation-list">
-
-		<article class="formation-item">
-  <div class="formation-date-block">
-    <div class="formation-date">09/2027</div>
-    <div class="formation-logos">
-      <img src="im/sorbonne-logo.png"
-           alt="Logo Sorbonne Université"
-           class="formation-logo">
-      <img src="im/aforp-logo.png"
-           alt="Logo CFA AFORP"
-           class="formation-logo">
-    </div>
-  </div>
-
-  <div class="formation-content">
-	<a herf="https://sciences.sorbonne-universite.fr/masters/master-informatique/parcours-msi">
-    <h3>Sorbonne Université &amp; CFA AFORP</h3>
-    <p class="formation-location">Paris, France</p>
-    <p><strong>Master Sécurité des Systèmes d’Information (SSI-ALT)</strong></p>
-    <p>Formation en alternance spécialisée en cybersécurité</p>
-    <p>
-      Gestion des risques SSI, sécurité des systèmes et applications,
-      cryptographie, analyse de vulnérabilités, détection et réponse aux incidents
-    </p>
-	</a>
-  </div>
-</article>
-
-      <article class="formation-item">
-          <div class="formation-date-block">
-    		<div class="formation-date">2024-2027</div>
-   	 	<img src="im/sorbonne-logo.png" alt="Logo Sorbonne Université" class="formation-logo">
-  	</div>
-        <div class="formation-content">
-          <h3>Sorbonne Université</h3>
-          <p class="formation-location">Paris, France</p>
-          <p><strong>Licence d’informatique</strong></p>
-          <p>L1 Portail Sciences formelles</p>
-          <p>(Mathématique, ARE-Dynamique, Éléments de programmation en C et Python)</p>
-          <p>L2 &amp L3 : Cryptologie, OpsCi, Réseau, Système d'exploitation, Algorithmique </p>
-        </div>
-      </article>
-
-      <article class="formation-item">
-        <div class="formation-date-block">
-    		<div class="formation-date">2023</div>
-   	 	<img src="im/hg-logo.png" alt="Logo Sorbonne Université" class="formation-logo">
-   	 </div>
-        <div class="formation-content">
-          <h3>École Hermann Gmeiner</h3>
-          <p class="formation-location">Tirana, Albanie</p>
-          <p><strong>Baccalauréat technologique</strong></p>
-          <p>Mention Très Bien</p>
-          <p>Spécialisation : Génie logiciel informatique</p>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-	<section id="certifications">
-  <div class="container">
-    <h2 class="section-title">Certifications</h2>
-    <p class="section-text">
-      Quelques certifications obtenues ou suivies dans le domaine de la cybersécurité. Regardez-vous mon prolie de Linkedin pour plus informations.
-    </p>
-
-    <div class="certifications-list">
-
-
-		<!-- CISCO -->
-<article class="certification-item">
-  <div class="certification-logo">
-    <img src="im/cisco.jpg" alt="Logo Cisco">
-  </div>
-
-  <div class="certification-content">
-    <div class="certification-header">
-      <div>
-        <h3>Certificat – Cyber Threat Management (Cisco Networking Academy)</h3>
-        <p class="certification-meta">2026 · En ligne</p>
-      </div>
-    </div>
-
-    <ul>
-      <li>Identification, analyse et gestion des cybermenaces</li>
-      <li>Évaluation des vulnérabilités réseau</li>
-	  <li>Compréhension des risques et des principes de cybersécurité</li>
-    </ul>
-  </div>
-</article>
-		
-<!-- CNIL -->
-<article class="certification-item">
-  <div class="certification-logo">
-    <img src="im/cnil.png" alt="Logo CNIL">
-  </div>
-
-  <div class="certification-content">
-    <div class="certification-header">
-      <div>
-        <h3>MOOC – L'Atelier RGPD (CNIL)</h3>
-        <p class="certification-meta">2026 · En ligne</p>
-      </div>
-    </div>
-
-    <ul>
-      <li>Principes fondamentaux du RGPD et protection des données personnelles</li>
-      <li>Obligations de sécurité et conformité réglementaire</li>
-    </ul>
-  </div>
-</article>
-
-<!-- CLUB EBIOS -->
-<article class="certification-item">
-  <div class="certification-logo">
-    <img src="im/ebios.png" alt="Logo Club EBIOS">
-  </div>
-
-  <div class="certification-content">
-    <div class="certification-header">
-      <div>
-        <h3>MOOC – Introduction à la méthode EBIOS Risk Manager</h3>
-        <p class="certification-meta">2026 · en ligne </p>
-      </div>
-    </div>
-
-    <ul>
-      <li>Introduction à la méthode EBIOS Risk Manager</li>
-      <li>Découverte de l'analyse des risques SSI</li>
-    </ul>
-  </div>
-</article>
-
-		<article class="certification-item">
-        <div class="certification-logo">
-          <img src="im/ANSSI_Logo.png" alt="Logo ANSSI">
-        </div>
-
-        <div class="certification-content">
-          <div class="certification-header">
-            <div>
-              <h3>MOOC – SecNumacadémie (ANSSI)</h3>
-              <p class="certification-meta">2026 · En ligne</p>
-            </div>
-          </div>
-
-          <ul>
-            <li>Bases de la cybersécurité et hygiène numérique</li>
-			<li>Réglementation et sensibilisation aux menaces (phishing, malware et ransomware)</li>
-            <li>Culture sécurité : prévention, risques, comportements sûrs au quotidien</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="certification-item">
-        <div class="certification-logo">
-          <img src="im/tryhackme-logo.jpg" alt="Logo TryHackMe">
-        </div>
-
-        <div class="certification-content">
-          <div class="certification-header">
-            <div>
-              <h3>Certificat – Pre Security (TryHackMe)</h3>
-              <p class="certification-meta">2025 · En ligne</p>
-			  <p><a href="https://tryhackme.com/certificate/THM-5JY6MK8RFR">My TryHackMe</a></p>
-            </div>
-          </div>
-
-          <ul>
-            <li>Notions de base en cybersécurité</li>
-            <li>Principes de base et vulnérabilités des réseaux</li>
-          </ul>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-    <section id="skills">
+    <!-- PROJECTS: first showcase section, like the reference website -->
+    <section id="projects" class="page-section" aria-labelledby="projects-title">
       <div class="container">
-        <h2 class="section-title">Compétences techniques</h2>
-        <div class="grid-3">
-		  <article class="card">
-          <h3>Cybersécurité</h3>
-          <p> Analyse de vulnérabilités, sécurité réseau et système, gestion des risques, durcissement, principes SSI, SIEM, détection et investigation d’incidents, veille cyber, exploitation encadrée et participation à des CTF.</p>
-          </article>
-          <article class="card">
-            <h3>Developpment Web</h3>
-            <p>HTML/CSS, PHP, JavaScript, XML</p>
-          </article>
-		 <article class="card">
-            <h3>Réseaux</h3>
-            <p>Architecture client-serveur, Analyse de trafic, TCP/IP, UDP, DNS, SSH, </p>
-          </article>         
-		  <article class="card">
-            <h3>Systèmes</h3>
-            <p>Synchronisation, Gestion de memoir, Scripting Bash/ PowerShell, Processus Unix, Administration Linux & Windows Server, Diagnostiquer les pannes </p>
-          </article>
-          <article class="card">
-            <h3>Elément de programmation</h3>
-            <p>Java, C#, Python, C, C++</p>
-          </article>
-          <article class="card">
-            <h3>Gestion de base de données</h3>
-            <p>SQL, Oracle, MySQL, Pl/SQL</p>
-          </article>
+        <div class="section-heading">
+          <div><p class="section-kicker">Sélection de travaux</p><h2 class="section-title" id="projects-title">Projets</h2><p class="section-intro"></p></div>
+          <span class="section-count">01 / PROJETS</span>
         </div>
-      </div>
-    </section>
 
-
-    <section id="reports">
-      <div class="container">
-        <h2 class="section-title">Rapports SSI-ALT</h2>
-        <p class="section-text">
-          Rapports d’audit et de tests réalisés dans le cadre de ma formation en cybersécurité, en environnement pédagogique autorisé.
-        </p>
-
-        <div class="report-grid">
-          <article class="project report-card">
-            <small>Rapport SSI-ALT · 01</small>
+        <div class="subsection-head"><h3>Projets en cybersécurité</h3><span class="subsection-line"></span><p>GRC · Audit · Tests d’intrusion</p></div>
+        <div class="project-grid">
+          <article class="project-card featured">
+            <div>
+              <span class="project-index">Projet personnel · GRC</span>
+              <h3>ShopSecure – Analyse des risques SSI</h3>
+              <p>Projet personnel d’analyse des risques SSI sur un cas fictif de e-commerce. Basé sur la méthode EBIOS Risk Manager, il couvre l’identification et l’évaluation des risques, leur traitement ainsi que la gouvernance SSI.</p>
+              <div class="chips"><span class="chip">EBIOS RM</span><span class="chip">ISO 27001</span><span class="chip">RGPD</span><span class="chip">GRC</span></div>
+              <a class="project-action" href="https://github.com/ErmalZeqo/shopsecure-analyse-risques-ssi" target="_blank" rel="noopener noreferrer">Voir le projet GitHub <span>↗</span></a>
+            </div>
+            <div class="project-visual" aria-label="Aperçu graphique du projet ShopSecure">
+              <span class="visual-label">RISK_REGISTER / SHOPSECURE</span>
+              <div class="visual-title">Analyse des risques<br />et gouvernance SSI</div>
+              <div class="visual-tags"><span>EBIOS RM</span><span>RISK ASSESSMENT</span><span>GRC</span></div>
+            </div>
+          </article>
+          <article class="project-card report-card">
+            <span class="project-index">Rapport SSI-ALT · 01</span>
             <h3>Audit de sécurité Web — OWASP Juice Shop</h3>
-            <p>
-              Audit Web avec Burp Suite : tests de contrôle d’accès et d’API, documentation de trois vulnérabilités confirmées et recommandations de remédiation.
-            </p>
-            <div class="chips">
-              <span class="chip">Burp Suite</span>
-              <span class="chip">OWASP Juice Shop</span>
-              <span class="chip">Contrôle d’accès</span>
-            </div>
-            <a class="btn btn-secondary" href="rapports/rapport-audit-web-j4-ermal-zeqo.pdf" target="_blank" rel="noopener noreferrer">
-              Consulter le rapport PDF
-            </a>
+            <p>Audit Web avec Burp Suite : tests de contrôle d’accès et d’API, documentation de trois vulnérabilités confirmées et recommandations de remédiation.</p>
+            <div class="chips"><span class="chip">Burp Suite</span><span class="chip">OWASP Juice Shop</span><span class="chip">Contrôle d’accès</span></div>
+            <a class="project-action" href="rapports/rapport-audit-web-j4-ermal-zeqo.pdf" target="_blank" rel="noopener noreferrer">Consulter le rapport PDF <span>↗</span></a>
           </article>
-
-          <article class="project report-card">
-            <small>Rapport SSI-ALT · 02</small>
+          <article class="project-card report-card">
+            <span class="project-index">Rapport SSI-ALT · 02</span>
             <h3>Test d’intrusion Linux — Escalate</h3>
-            <p>
-              Reconnaissance réseau, analyse NFS et de binaires SUID, étude de chemins d’élévation de privilèges et recommandations de sécurité.
-            </p>
-            <div class="chips">
-              <span class="chip">Linux</span>
-              <span class="chip">Nmap / NFS</span>
-              <span class="chip">SUID / PATH Hijacking</span>
-            </div>
-            <a class="btn btn-secondary" href="rapports/rapport-escalate-linux-ermal-zeqo.pdf" target="_blank" rel="noopener noreferrer">
-              Consulter le rapport PDF
-            </a>
+            <p>Reconnaissance réseau, analyse NFS et de binaires SUID, étude de chemins d’élévation de privilèges et recommandations de sécurité.</p>
+            <div class="chips"><span class="chip">Linux</span><span class="chip">Nmap / NFS</span><span class="chip">SUID / PATH Hijacking</span></div>
+            <a class="project-action" href="rapports/rapport-escalate-linux-ermal-zeqo.pdf" target="_blank" rel="noopener noreferrer">Consulter le rapport PDF <span>↗</span></a>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section id="projects">
-      <div class="container">
-        <h2 class="section-title">Projets</h2>
-        
-        <div class="projects">
-			<article class="project">
-  <small>Projet 00</small>
-  <h3>ShopSecure – Analyse des risques SSI (GRC)</h3>
-  <p>
-    Projet personnel d’analyse des risques SSI sur un cas fictif de e-commerce.
-    Basé sur la méthode EBIOS Risk Manager, il couvre l’identification et
-    l’évaluation des risques, leur traitement ainsi que la gouvernance SSI.
-  </p>
-  <div class="chips">
-    <span class="chip">EBIOS RM</span>
-    <span class="chip">ISO 27001</span>
-    <span class="chip">RGPD</span>
-    <span class="chip">GRC</span>
-  </div>
-  <a class="btn btn-secondary"
-     href="https://github.com/ErmalZeqo/shopsecure-analyse-risques-ssi"
-     target="_blank" rel="noopener noreferrer">
-    Voir le projet
-  </a>
-</article>
-
-			<article class="project">
-  			<small>Projet 01</small>
-  			<h3>Arithmetique-DLP</h3>
-  			<p>
-    			Projet d’implémentation en Python d’algorithmes fondamentaux d’arithmétique modulaire et de théorie des nombres appliqués à la cryptographie. Le projet comprend notamment l’implémentation de l’algorithme d’Euclide étendu, des inverses modulaires, de l’exponentiation rapide, de la génération de nombres premiers sûrs et de l’algorithme Baby-Step Giant-Step permettant de résoudre le problème du logarithme discret.
- 			</p>
- 			 <div class="chips">
-   			 <span class="chip">Python</span>
-    		 <span class="chip">Cryptographie</span>
-    		<span class="chip">Arithmétique modulaire</span>
- 			 </div>
- 			 <a class="btn btn-secondary" href="https://github.com/ErmalZeqo/DLP">Voir le projet</a>
-			</article>
-			
-			<article class="project">
-            <small>Projet 02</small>
+        <div class="subsection-head"><h3>Projets en cryptographie</h3><span class="subsection-line"></span><p>Python · Cryptanalyse</p></div>
+        <div class="project-grid">
+          <article class="project-card crypto-card">
+            <div class="crypto-mark">ƒ(x)</div>
+            <span class="project-index">Projet · Cryptographie</span>
+            <h3>Arithmetique-DLP</h3>
+            <p>Projet d’implémentation en Python d’algorithmes fondamentaux d’arithmétique modulaire et de théorie des nombres appliqués à la cryptographie. Le projet comprend notamment l’implémentation de l’algorithme d’Euclide étendu, des inverses modulaires, de l’exponentiation rapide, de la génération de nombres premiers sûrs et de l’algorithme Baby-Step Giant-Step permettant de résoudre le problème du logarithme discret.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Cryptographie</span><span class="chip">Arithmétique modulaire</span></div>
+            <a class="project-action" href="https://github.com/ErmalZeqo/DLP" target="_blank" rel="noopener noreferrer">Voir le projet <span>↗</span></a>
+          </article>
+          <article class="project-card crypto-card">
+            <div class="crypto-mark">Kₑ</div>
+            <span class="project-index">Projet · Cryptanalyse</span>
             <h3>Crypto-vigenere</h3>
             <p>Projet réalisé dans le cadre du TME Cryptanalyse du chiffrement de Vigenère. L’objectif est d’implémenter en Python plusieurs outils permettant de cryptanalyser un texte chiffré avec le chiffre de Vigenère, de retrouver sa clé, puis de déchiffrer le message.</p>
-            <div class="chips">
-              <span class="chip">Python</span>
-              
-            </div>
-            <a class="btn btn-secondary" href="https://github.com/ErmalZeqo/Crypto-vigenere">Voir le projet</a>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Cryptanalyse</span></div>
+            <a class="project-action" href="https://github.com/ErmalZeqo/Crypto-vigenere" target="_blank" rel="noopener noreferrer">Voir le projet <span>↗</span></a>
           </article>
-          <article class="project">
-            <small>Projet 03</small>
-            <h3>NACO – Application web &amp; déploiement DevOps</h3>
+        </div>
+
+        <div class="subsection-head"><h3>Autres projets académiques</h3><span class="subsection-line"></span><p>Développement · Systèmes · DevOps</p></div>
+        <div class="other-grid">
+          <article class="project-card">
+            <span class="project-index">Projet académique · 01</span><h3>NACO – Application web &amp; déploiement DevOps</h3>
             <p>Développement d’une application web de catalogue de films avec une API FastAPI et une base de données PostgreSQL. Le projet met en œuvre la conteneurisation avec Docker Compose, des manifests Kubernetes avec autoscaling (HPA) et une pipeline CI/CD.</p>
-            <div class="chips">
-              <span class="chip">React / Vite</span>
-              <span class="chip">Python / FastAPI</span>
-              <span class="chip">PostgreSQL</span>
-              <span class="chip">Docker</span>
-              <span class="chip">Kubernetes</span>
-              <span class="chip">CI/CD</span>
-            </div>
-            <a class="btn btn-secondary" href="https://github.com/ErmalZeqo/DevOps" target="_blank" rel="noopener noreferrer">Voir le projet</a>
+            <div class="chips"><span class="chip">React / Vite</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span></div>
+            <a class="project-action" href="https://github.com/ErmalZeqo/DevOps" target="_blank" rel="noopener noreferrer">Voir le projet <span>↗</span></a>
           </article>
-
-          <article class="project">
-            <small>Projet 04</small>
-            <h3>Etude de l’évolution de la température dans une ville</h3>
-            <p>Projet d'étude de Atelier de recherche de dynamique en groupe de quatre étudiants.</p>
-            <div class="chips">
-              <span class="chip">Python</span>
-              <span class="chip">Jupiter Notebook</span>
-            </div>
-            <a class="btn btn-secondary" href="https://github.com/ErmalZeqo/environnements">Voir le projet</a>
+          <article class="project-card">
+            <span class="project-index">Projet académique · 02</span><h3>Étude de l’évolution de la température dans une ville</h3>
+            <p>Projet d'étude de l'atelier de recherche de dynamique en groupe de quatre étudiants.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Jupyter Notebook</span></div>
+            <a class="project-action" href="https://github.com/ErmalZeqo/environnements" target="_blank" rel="noopener noreferrer">Voir le projet <span>↗</span></a>
           </article>
-
-          <article class="project">
-            <small>Projet 05</small>
-            <h3>Gestion d’une bibliothèque</h3>
-            <p>Projet pédagogique en programmation sur la gestion d’une bibliothèque, considérée comme un ensemble de livres</p>
-            <div class="chips">
-              <span class="chip">C</span>
-              <span class="chip">structures de données</span>
-            </div>
-            <a class="btn btn-secondary" href="https://github.com/ErmalZeqo/Gestion-d-une-biblioth-que">Voir le projet</a>
+          <article class="project-card">
+            <span class="project-index">Projet académique · 03</span><h3>Gestion d’une bibliothèque</h3>
+            <p>Projet pédagogique en programmation sur la gestion d’une bibliothèque, considérée comme un ensemble de livres.</p>
+            <div class="chips"><span class="chip">C</span><span class="chip">Structures de données</span></div>
+            <a class="project-action" href="https://github.com/ErmalZeqo/Gestion-d-une-biblioth-que" target="_blank" rel="noopener noreferrer">Voir le projet <span>↗</span></a>
           </article>
-
-          <article class="project">
-            <small>Projet 06</small>
-            <h3>Simulation Ecosystème Prédateurs/Proies</h3>
-            <p>Projet en cadre de C avance</p>
-            <div class="chips">
-              <span class="chip">C</span>
-            </div>
-            <a class="btn btn-secondary" href="https://github.com/ErmalZeqo/Ecosyst-me_Pr-dateurs-Proies">Voir le projet</a>
+          <article class="project-card">
+            <span class="project-index">Projet académique · 04</span><h3>Simulation Écosystème Prédateurs/Proies</h3>
+            <p>Projet réalisé dans le cadre du cours de C avancé.</p>
+            <div class="chips"><span class="chip">C</span></div>
+            <a class="project-action" href="https://github.com/ErmalZeqo/Ecosyst-me_Pr-dateurs-Proies" target="_blank" rel="noopener noreferrer">Voir le projet <span>↗</span></a>
           </article>
-
-          <article class="project">
-            <small>Projet 07</small>
-            <h3>Automates</h3>
-            <p style="text-align: justify;">Ce projet porte sur la programmation d’automates finis en Python. L'objectif est de mettre en pratique plusieurs algorithmes étudiés en cours et en TD, en s’appuyant sur des structures de données déjà fournies pour manipuler les états, les transitions et les automates. À travers ce travail, nous avons appris à construire, tester et compléter différentes fonctions liées aux automates, notamment leur manipulation, leur déterminisation et les opérations sur les langages qu’ils reconnaissent.</p>
-            <div class="chips">
-              <span class="chip">Python</span>
-              <span class="chip">Jupiter Notebook</span>
-            </div>
-            <a class="btn btn-secondary" href="https://github.com/ErmalZeqo/Projet-Automates">Voir le projet</a>
+          <article class="project-card">
+            <span class="project-index">Projet académique · 05</span><h3>Automates</h3>
+            <p>Ce projet porte sur la programmation d’automates finis en Python. L'objectif est de mettre en pratique plusieurs algorithmes étudiés en cours et en TD, en s’appuyant sur des structures de données déjà fournies pour manipuler les états, les transitions et les automates. À travers ce travail, nous avons appris à construire, tester et compléter différentes fonctions liées aux automates, notamment leur manipulation, leur déterminisation et les opérations sur les langages qu’ils reconnaissent.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Jupyter Notebook</span></div>
+            <a class="project-action" href="https://github.com/ErmalZeqo/Projet-Automates" target="_blank" rel="noopener noreferrer">Voir le projet <span>↗</span></a>
           </article>
-          <article class="project">
-            <small>Projet 08</small>
-            <h3>Réalisation d'un simulateur de CPU</h3>
-            <p style="text-align: justify;">Dans le cadre de ce projet, nous avons développé un simulateur de CPU permettant de modéliser de manière simplifiée l’exécution d’instructions par un processeur. Cette réalisation s’appuie sur plusieurs composants essentiels, notamment les registres, les segments mémoire, la pile, ainsi qu’un parser capable d’interpréter un pseudo-assembleur. </p>
-            <div class="chips">
-              <span class="chip">C</span>
-            </div>
-            <a class="btn btn-secondary" href="https://github.com/ErmalZeqo/ErmalZeqo-Realisation-d-un-simulateur-de-CPU">Voir le projet</a>
+          <article class="project-card">
+            <span class="project-index">Projet académique · 06</span><h3>Réalisation d'un simulateur de CPU</h3>
+            <p>Dans le cadre de ce projet, nous avons développé un simulateur de CPU permettant de modéliser de manière simplifiée l’exécution d’instructions par un processeur. Cette réalisation s’appuie sur plusieurs composants essentiels, notamment les registres, les segments mémoire, la pile, ainsi qu’un parser capable d’interpréter un pseudo-assembleur.</p>
+            <div class="chips"><span class="chip">C</span></div>
+            <a class="project-action" href="https://github.com/ErmalZeqo/ErmalZeqo-Realisation-d-un-simulateur-de-CPU" target="_blank" rel="noopener noreferrer">Voir le projet <span>↗</span></a>
           </article>
-          <article class="project">
-            <small>Projet 09</small>
-            <h3>Paint Wars</h3>
-            <p>Premier projet en binome effectue en matière IA-Jeux.</p>
-            <div class="chips">
-              <span class="chip">Python</span>
-            </div>
-            <a class="btn btn-secondary" href="https://github.com/ErmalZeqo/IA-Jeux">Voir le projet</a>
+          <article class="project-card">
+            <span class="project-index">Projet académique · 07</span><h3>Paint Wars</h3>
+            <p>Premier projet en binôme effectué en matière IA-Jeux.</p>
+            <div class="chips"><span class="chip">Python</span></div>
+            <a class="project-action" href="https://github.com/ErmalZeqo/IA-Jeux" target="_blank" rel="noopener noreferrer">Voir le projet <span>↗</span></a>
           </article>
         </div>
       </div>
     </section>
-    
-    <section id="cv">
-  <div class="container">
-    <h2 class="section-title">Curriculum Vitae</h2>
-    <p class="section-text">
-      Cliquez sur le bouton pour l’ouvrir en taille complète.
-    </p>
 
-    <div class="cv-box">
-      <div class="cv-preview">
-        <img src="im/CV_Ermal_ZEQO.jpg" alt="Aperçu de mon CV" class="cv-image">
-      </div>
-
-      <div class="cv-actions">
-        <a href="CV_Ermal ZEQO-3.pdf" target="_blank" class="btn btn-primary">
-          Ouvrir le CV en grand
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-    
-
-    <section id="contact">
+    <section id="training-platforms" class="platforms-section" aria-labelledby="platforms-title">
       <div class="container">
-        <h2 class="section-title">Travaillons ensemble</h2>
-        <p class="section-text">
-          
-        </p>
-        <div class="contact-box">
-          <div class="card">
-            <h3>Mes liens</h3>
-            <ul class="contact-list" style="margin-top: 1rem;">
-              <li>Email : <a href="mailto:ermalizeqo@gmail.com.com">ermalizeqo@gmail.com</a></li>
-              <li><a href="https://github.com/ErmalZeqo" target="_blank" rel="noopener noreferrer">github.com/ErmalZeqo</a></li>
-              <li><a href="https://www.linkedin.com/in/ermal-zeqo-61278b299/" target="_blank">MyLinkedin</a></li>
-            </ul>
+        <div class="platforms-heading">
+          <div>
+            <p class="section-kicker">Environnements de pratique</p>
+            <h2 class="platforms-title" id="platforms-title">Plateformes d’entraînement</h2>
           </div>
-          <div class="card">
-            <h3>Message</h3>
-            <p style="margin-top: 1rem; color: var(--muted);">
-              Merci d'avoir visité mon portfolio. Je recherche une alternance de 24 mois en cybersécurité à partir de septembre 2026 — Île-de-France.
-            </p>
+          <span class="platforms-count">TRY · HACK · LEARN</span>
+        </div>
+        <div class="platforms-grid">
+          <a class="platform-card" href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir TryHackMe dans un nouvel onglet">
+            <span class="platform-logo platform-logo-thm"><img src="im/tryhackme-logo.jpg" alt="Logo TryHackMe" loading="lazy"></span>
+            <span class="platform-card-name">TryHackMe</span>
+            <span class="platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="platform-card" href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Hack The Box dans un nouvel onglet">
+            <span class="platform-logo"><img src="https://cdn.simpleicons.org/hackthebox/9FEF00" alt="Logo Hack The Box" loading="lazy" onerror="this.onerror=null;this.src='im/platforms/hackthebox.svg'"></span>
+            <span class="platform-card-name">Hack The Box</span>
+            <span class="platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="platform-card" href="https://www.root-me.org/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Root-Me dans un nouvel onglet">
+            <span class="platform-logo"><img src="https://cdn.simpleicons.org/rootme/2BA6CB" alt="Logo Root-Me" loading="lazy" onerror="this.onerror=null;this.src='im/platforms/rootme.svg'"></span>
+            <span class="platform-card-name">Root-Me</span>
+            <span class="platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="platform-card" href="https://cryptohack.org/courses/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir les cours CryptoHack dans un nouvel onglet">
+            <span class="platform-logo"><img src="im/platforms/cryptohack.svg" alt="Logo CryptoHack" loading="lazy"></span>
+            <span class="platform-card-name">CryptoHack</span>
+            <span class="platform-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="competitions" class="page-section ctf-section" aria-labelledby="competitions-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Challenges &amp; esprit d'équipe</p>
+            <h2 class="section-title" id="competitions-title">Compétitions &amp; hackathons</h2>
+            <p class="section-intro"></p>
+          </div>
+          <span class="section-count">04 / ÉVÉNEMENTS</span>
+        </div>
+
+        <div class="ctf-carousel" id="ctf-carousel" aria-label="Carrousel des compétitions et hackathons">
+          <div class="ctf-carousel-viewport">
+            <!-- 1. Hackaday 2027: future edition; no participation result is claimed. -->
+            <article class="ctf-slide is-active" data-ctf-slide aria-roledescription="diapositive" aria-label="1 sur 4">
+              <div class="ctf-grid">
+                <div class="ctf-card ctf-main-card">
+                  <div class="ctf-card-top">
+                    <span class="ctf-event-label">CTF Hackaday 2027</span>
+                    <span class="ctf-date">Édition 2027 · À venir</span>
+                  </div>
+                  <h3>Une prochaine étape en cybersécurité</h3>
+                  <p>Compétition CTF référencée dans mon parcours. Cette édition à venir sera une nouvelle occasion de mettre en pratique des compétences techniques à travers des défis de cybersécurité.</p>
+                  <div class="ctf-results" aria-label="Informations sur l'événement">
+                    <div class="ctf-result">
+                      <span>Format</span>
+                      <strong>CTF</strong>
+                    </div>
+                    <div class="ctf-result">
+                      <span>Édition</span>
+                      <strong>2027</strong>
+                    </div>
+                  </div>
+                </div>
+                <aside class="ctf-card ctf-contribution-card">
+                  <span class="ctf-overline">Événement à venir</span>
+                  <h3>Préparer les prochains challenges</h3>
+                  <p>Les épreuves, les domaines techniques et les résultats seront renseignés une fois l'événement passé.</p>
+                  <div class="ctf-focus-list">
+                    <span><b>01</b> Approfondir les compétences techniques</span>
+                    <span><b>02</b> Documenter les challenges réalisés</span>
+                  </div>
+                </aside>
+              </div>
+              <div class="ctf-categories">
+                <span class="ctf-categories-label">Événement</span>
+                <div class="ctf-chips"><span>Hackaday</span><span>CTF</span><span>2027</span></div>
+              </div>
+            </article>
+
+            <!-- 2. TryHackMe Advent of Cyber 2026. -->
+            <article class="ctf-slide" data-ctf-slide aria-roledescription="diapositive" aria-label="2 sur 4" hidden>
+              <div class="ctf-grid">
+                <div class="ctf-card ctf-main-card">
+                  <div class="ctf-card-top">
+                    <span class="ctf-event-label">Advent of Cyber 2026</span>
+                    <span class="ctf-date">1er – 24 décembre 2026</span>
+                  </div>
+                  <h3>24 jours de challenges pratiques</h3>
+                  <p>Événement annuel de TryHackMe proposant un nouveau challenge pratique de cybersécurité chaque jour, avec un parcours guidé directement dans le navigateur.</p>
+                  <div class="ctf-results" aria-label="Format de l'événement">
+                    <div class="ctf-result">
+                      <span>Challenges proposés</span>
+                      <strong>24</strong>
+                    </div>
+                    <div class="ctf-result">
+                      <span>Plateforme</span>
+                      <strong>THM</strong>
+                    </div>
+                  </div>
+                  <a class="ctf-inline-link" href="https://tryhackme.com/adventofcyber26" target="_blank" rel="noopener noreferrer">Découvrir l'événement ↗</a>
+                </div>
+                <aside class="ctf-card ctf-contribution-card">
+                  <span class="ctf-overline">Format du parcours</span>
+                  <h3>Un challenge par jour</h3>
+                  <p>Du 1er au 24 décembre, les participants découvrent chaque jour une nouvelle mise en situation et avancent étape par étape.</p>
+                  <div class="ctf-focus-list">
+                    <span><b>01</b> Apprentissage par la pratique</span>
+                    <span><b>02</b> Résolution progressive de challenges</span>
+                  </div>
+                </aside>
+              </div>
+              <div class="ctf-categories">
+                <span class="ctf-categories-label">Format</span>
+                <div class="ctf-chips"><span>TryHackMe</span><span>Challenge quotidien</span><span>Cybersécurité</span></div>
+              </div>
+            </article>
+
+            <!-- 3. Oteria Cyber Cup 2026: user-provided results and contribution. -->
+            <article class="ctf-slide" data-ctf-slide aria-roledescription="diapositive" aria-label="3 sur 4" hidden>
+              <div class="ctf-grid">
+                <div class="ctf-card ctf-main-card">
+                  <div class="ctf-card-top">
+                    <span class="ctf-event-label">Oteria Cyber Cup 2026</span>
+                    <span class="ctf-date">12 décembre 2026</span>
+                  </div>
+                  <h3>Une compétition de cybersécurité en équipe</h3>
+                  <p>Participation à une compétition CTF réunissant plusieurs catégories de challenges. Cette expérience m'a permis de mobiliser mes connaissances en sécurité web et en cryptographie dans un contexte de résolution de problèmes techniques.</p>
+                  <div class="ctf-results" aria-label="Résultats de la compétition">
+                    <div class="ctf-result">
+                      <span>Classement général</span>
+                      <strong>10<sup>e</sup></strong>
+                    </div>
+                    <div class="ctf-result">
+                      <span>Équipes sans IA</span>
+                      <strong>6<sup>e</sup></strong>
+                    </div>
+                  </div>
+                </div>
+                <aside class="ctf-card ctf-contribution-card">
+                  <span class="ctf-overline">Contribution personnelle</span>
+                  <h3>Web pentest &amp; cryptographie</h3>
+                  <p>Je me suis principalement concentré sur les challenges liés à la sécurité des applications web et à la cryptographie.</p>
+                  <div class="ctf-focus-list">
+                    <span><b>01</b> Analyse et tests de sécurité web</span>
+                    <span><b>02</b> Résolution de challenges cryptographiques</span>
+                  </div>
+                </aside>
+              </div>
+              <div class="ctf-categories">
+                <span class="ctf-categories-label">Catégories proposées</span>
+                <div class="ctf-chips" aria-label="Catégories de challenges de la compétition">
+                  <span>ISOP</span><span>PWN</span><span>Web</span><span>App</span><span>Crypto</span><span>Hardware</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Barleti Hackathon 2023. -->
+            <article class="ctf-slide" data-ctf-slide aria-roledescription="diapositive" aria-label="4 sur 4" hidden>
+              <div class="ctf-grid">
+                <div class="ctf-card ctf-main-card">
+                  <div class="ctf-card-top">
+                    <span class="ctf-event-label">Barleti Hackathon 2023</span>
+                    <span class="ctf-date">2023 · Université Barleti</span>
+                  </div>
+                  <h3>Innovation et développement en équipe</h3>
+                  <p>Hackathon organisé par l'Université Barleti autour de la création collaborative de projets numériques et de solutions logicielles dans plusieurs domaines.</p>
+                  <div class="ctf-results" aria-label="Informations sur le hackathon">
+                    <div class="ctf-result">
+                      <span>Format</span>
+                      <strong>Team</strong>
+                    </div>
+                    <div class="ctf-result">
+                      <span>Année</span>
+                      <strong>2023</strong>
+                    </div>
+                  </div>
+                  <a class="ctf-inline-link" href="https://umb.edu.al/news5470.html" target="_blank" rel="noopener noreferrer">En savoir plus sur l'événement ↗</a>
+                </div>
+                <aside class="ctf-card ctf-contribution-card">
+                  <span class="ctf-overline">Thématiques de l'événement</span>
+                  <h3>Des projets numériques variés</h3>
+                  <p>L'événement couvrait plusieurs domaines d'application, de la technologie à l'éducation et aux services.</p>
+                  <div class="ctf-focus-list">
+                    <span><b>01</b> Digital Tech &amp; Smart City</span>
+                    <span><b>02</b> Industrie, finance &amp; fintech</span>
+                    <span><b>03</b> Santé, sport &amp; social</span>
+                  </div>
+                </aside>
+              </div>
+              <div class="ctf-categories">
+                <span class="ctf-categories-label">Thématiques</span>
+                <div class="ctf-chips"><span>Digital Tech</span><span>Smart City</span><span>Fintech</span><span>Digital Health</span><span>Social</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="ctf-controls" aria-label="Navigation du carrousel">
+            <button class="ctf-arrow" type="button" data-ctf-prev aria-label="Compétition précédente" disabled>←</button>
+            <div class="ctf-pagination" role="group" aria-label="Choisir une compétition">
+              <button class="ctf-dot" type="button" data-ctf-go="0" aria-label="Afficher CTF Hackaday 2027" aria-pressed="true">01</button>
+              <button class="ctf-dot" type="button" data-ctf-go="1" aria-label="Afficher Advent of Cyber 2026" aria-pressed="false">02</button>
+              <button class="ctf-dot" type="button" data-ctf-go="2" aria-label="Afficher Oteria Cyber Cup 2026" aria-pressed="false">03</button>
+              <button class="ctf-dot" type="button" data-ctf-go="3" aria-label="Afficher Barleti Hackathon 2023" aria-pressed="false">04</button>
+            </div>
+            <span class="ctf-counter" data-ctf-counter aria-live="polite">01 / 04</span>
+            <button class="ctf-arrow" type="button" data-ctf-next aria-label="Compétition suivante">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education takes the place of an experience section: no professional experience was listed in the supplied page. -->
+    <section id="formation" class="page-section tinted" aria-labelledby="formation-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">Parcours académique</p><h2 class="section-title" id="formation-title">Formation</h2></div>
+          <span class="section-count">03 / FORMATION</span>
+        </div>
+        <div class="timeline">
+          <article class="education-card">
+            <div class="education-date">09/2027<div class="education-logos"><img src="im/sorbonne-logo.png" alt="Logo Sorbonne Université" loading="lazy" /><img src="im/aforp-logo.png" alt="Logo CFA AFORP" loading="lazy" /></div></div>
+            <div class="education-content">
+              <h3><a href="https://sciences.sorbonne-universite.fr/masters/master-informatique/parcours-msi" target="_blank" rel="noopener noreferrer">Sorbonne Université &amp; CFA AFORP ↗</a></h3>
+              <p class="education-location">Paris, France</p>
+              <p><strong>Master Sécurité des Systèmes d’Information (SSI-ALT)</strong></p>
+              <p>Formation en alternance spécialisée en cybersécurité</p>
+              <p>Gestion des risques SSI, sécurité des systèmes et applications, cryptographie, analyse de vulnérabilités, détection et réponse aux incidents</p>
+            </div>
+          </article>
+          <article class="education-card">
+            <div class="education-date">2024–2027<div class="education-logos"><img src="im/sorbonne-logo.png" alt="Logo Sorbonne Université" loading="lazy" /></div></div>
+            <div class="education-content">
+              <h3>Sorbonne Université</h3><p class="education-location">Paris, France</p>
+              <p><strong>Licence d’informatique</strong></p>
+              <p>L1 Portail Sciences formelles</p>
+              <p>(Mathématique, ARE-Dynamique, Éléments de programmation en C et Python)</p>
+              <p>L2 &amp; L3 : Cryptologie, OpsCi, Réseau, Système d'exploitation, Algorithmique</p>
+            </div>
+          </article>
+          <article class="education-card">
+            <div class="education-date">2023<div class="education-logos"><img src="im/hg-logo.png" alt="Logo École Hermann Gmeiner" loading="lazy" /></div></div>
+            <div class="education-content">
+              <h3>École Hermann Gmeiner</h3><p class="education-location">Tirana, Albanie</p>
+              <p><strong>Baccalauréat technologique</strong></p><p>Mention Très Bien</p><p>Spécialisation : Génie logiciel informatique</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="page-section" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="section-kicker">Savoir-faire</p><h2 class="section-title" id="skills-title">Compétences techniques</h2></div><span class="section-count">04 / COMPÉTENCES</span></div>
+        <div class="skills-grid">
+          <article class="skill-card"><span class="skill-number">01 — CYBERSÉCURITÉ</span><h3>Cybersécurité</h3><p>Analyse de vulnérabilités, sécurité réseau et système, gestion des risques, durcissement, principes SSI, SIEM, détection et investigation d’incidents, veille cyber, exploitation encadrée et participation à des CTF.</p></article>
+          <article class="skill-card"><span class="skill-number">02 — WEB</span><h3>Développement Web</h3><p>HTML/CSS, PHP, JavaScript, XML</p></article>
+          <article class="skill-card"><span class="skill-number">03 — RÉSEAUX</span><h3>Réseaux</h3><p>Architecture client-serveur, analyse de trafic, TCP/IP, UDP, DNS, SSH</p></article>
+          <article class="skill-card"><span class="skill-number">04 — SYSTÈMES</span><h3>Systèmes</h3><p>Synchronisation, gestion de mémoire, scripting Bash/PowerShell, processus Unix, administration Linux &amp; Windows Server, diagnostic des pannes</p></article>
+          <article class="skill-card"><span class="skill-number">05 — PROGRAMMATION</span><h3>Éléments de programmation</h3><p>Java, C#, Python, C, C++</p></article>
+          <article class="skill-card"><span class="skill-number">06 — DONNÉES</span><h3>Gestion de bases de données</h3><p>SQL, Oracle, MySQL, PL/SQL</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="page-section certifications-section" aria-labelledby="certifications-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Attestations et résultats</p>
+            <h2 class="section-title" id="certifications-title">Certifications et badges</h2>
+            <span class="certifications-index">05 / CERTIFICATIONS</span>
+            <div class="cert-filter-list" role="group" aria-label="Filtrer les certifications par catégorie">
+              <button class="cert-filter" type="button" data-cert-filter="all" aria-pressed="true">Tout</button>
+              <button class="cert-filter" type="button" data-cert-filter="langues" aria-pressed="false">Langues</button>
+              <button class="cert-filter" type="button" data-cert-filter="reseaux" aria-pressed="false">Réseaux</button>
+              <button class="cert-filter" type="button" data-cert-filter="cybersecurite" aria-pressed="false">Cybersécurité</button>
+              <button class="cert-filter" type="button" data-cert-filter="ia" aria-pressed="false">IA</button>
+              <button class="cert-filter" type="button" data-cert-filter="numerique" aria-pressed="false">Numérique</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-grid" id="certification-cards" aria-live="polite">
+          <article class="cert-card" data-cert-card data-categories="cybersecurite">
+            <div class="cert-logo" aria-label="Certanika">CTK</div>
+            <div class="cert-copy"><h3>ISO/IEC 27001 Fundamentals</h3><p class="cert-issuer">Certanika</p><p class="cert-meta">Délivré en novembre 2026</p><p class="cert-id">ID du diplôme : CTK-CC-2026-052713CD37</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="cybersecurite">
+            <div class="cert-logo" aria-label="Certanika">CTK</div>
+            <div class="cert-copy"><h3>GRC Fundamentals</h3><p class="cert-issuer">Certanika</p><p class="cert-meta">Délivré en octobre 2026</p><p class="cert-id">ID du diplôme : CTK-CC-2026-CE19E5AA0C</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="cybersecurite">
+            <div class="cert-logo"><img src="im/ebios.png" alt="" loading="lazy" /></div>
+            <div class="cert-copy"><h3>EBIOS Risk Manager – Analyse et gestion des risques cybersécurité</h3><p class="cert-issuer">Club EBIOS</p><p class="cert-meta">Délivré en septembre 2026</p><p class="cert-description">Analyse et gestion des risques SSI selon la méthode EBIOS Risk Manager.</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="cybersecurite reseaux">
+            <div class="cert-logo"><img src="im/cisco.jpg" alt="" loading="lazy" /></div>
+            <div class="cert-copy"><h3>Cyber Threat Management</h3><p class="cert-issuer">Cisco Networking Academy</p><p class="cert-meta">2026</p><p class="cert-description">Identification, analyse et gestion des cybermenaces, évaluation des vulnérabilités réseau et compréhension des risques.</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="cybersecurite">
+            <div class="cert-logo"><img src="im/ANSSI_Logo.png" alt="" loading="lazy" /></div>
+            <div class="cert-copy"><h3>MOOC SecNumacadémie</h3><p class="cert-issuer">ANSSI – Agence nationale de la sécurité des systèmes d'information</p><p class="cert-meta">2026</p><p class="cert-description">Bases de la cybersécurité, hygiène numérique, sensibilisation au phishing, aux malwares et aux ransomwares.</p><p class="cert-id">ID du diplôme : 14022026</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="cybersecurite">
+            <div class="cert-logo"><img src="im/cnil.png" alt="" loading="lazy" /></div>
+            <div class="cert-copy"><h3>MOOC – L'Atelier RGPD</h3><p class="cert-issuer">CNIL</p><p class="cert-meta">2026</p><p class="cert-description">Principes fondamentaux du RGPD, protection des données personnelles et obligations de sécurité.</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="cybersecurite">
+            <div class="cert-logo"><img src="im/tryhackme-logo.jpg" alt="" loading="lazy" /></div>
+            <div class="cert-copy"><h3>Advent of Cyber Certificate</h3><p class="cert-issuer">TryHackMe</p><p class="cert-meta">Délivré en décembre 2025</p><p class="cert-id">ID du diplôme : THM-NZAF16SRUG</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="cybersecurite reseaux">
+            <div class="cert-logo"><img src="im/tryhackme-logo.jpg" alt="" loading="lazy" /></div>
+            <div class="cert-copy"><h3>Pre Security Certificate</h3><p class="cert-issuer">TryHackMe</p><p class="cert-meta">Délivré en novembre 2025</p><p class="cert-description">Notions fondamentales de cybersécurité et principes de base des réseaux.</p><p class="cert-id">ID du diplôme : THM-CWOHZW12A8</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="langues">
+            <div class="cert-logo" aria-label="Michigan Language Assessment">ECCE</div>
+            <div class="cert-copy"><h3>The Examination for the Certificate of Competency in English (ECCE)</h3><p class="cert-issuer">Michigan Language Assessment</p><p class="cert-meta">Délivré en mai 2023</p><p class="cert-id">ID du diplôme : 1226975327</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="langues">
+            <div class="cert-logo" aria-label="DELF">B2</div>
+            <div class="cert-copy"><h3>DELF B2</h3><p class="cert-issuer">Ministère de l'Éducation nationale – France</p><p class="cert-meta">Délivré en décembre 2022</p><p class="cert-id">ID du diplôme : 355001-002770</p></div>
+          </article>
+          <article class="cert-card" data-cert-card data-categories="numerique">
+            <div class="cert-logo" aria-label="Baccalauréat">BAC</div>
+            <div class="cert-copy"><h3>Baccalauréat technologique – Génie logiciel</h3><p class="cert-issuer">Ministère de l'Éducation et des Sports – Albanie</p><p class="cert-description">Diplôme déjà détaillé dans la rubrique Formation.</p></div>
+          </article>
+        </div>
+        <p class="cert-empty-state" id="cert-empty-state" hidden>Aucune certification n'est encore renseignée dans cette catégorie.</p>
+      </div>
+    </section>
+
+    <section id="cv" class="page-section">
+      <div class="container">
+        <div class="section-heading"><div><p class="section-kicker">Document</p><h2 class="section-title">Curriculum Vitae</h2><p class="section-intro">Retrouvez mon parcours et mes informations dans mon CV.</p></div><span class="section-count">06 / CV</span></div>
+        <div class="cv-panel">
+          <div class="cv-info"><span class="cv-icon">PDF</span><div><h3>CV — Ermal ZEQO</h3><p>Version PDF · Ouverture dans un nouvel onglet</p></div></div>
+          <a class="button button-primary" href="CV_Ermal%20ZEQO-3.pdf" target="_blank" rel="noopener noreferrer">Ouvrir le CV <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-main">
+          <div class="contact-copy">
+            <p class="contact-kicker">Contact</p>
+            <h2 class="contact-title" id="contact-title">Parlons alternance.</h2>
+            <p class="contact-description">Je recherche une alternance de 24 mois en cybersécurité à partir de septembre 2027 en Île-de-France. Je serais heureux d'échanger sur vos besoins et sur la manière dont je pourrais contribuer à vos équipes.</p>
+            <a class="contact-cv" href="CV_Ermal%20ZEQO-3.pdf" target="_blank" rel="noopener noreferrer">▤&nbsp; Consulter mon CV <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="contact-details" aria-label="Coordonnées">
+            <div class="contact-detail email-detail">
+              <span class="contact-detail-icon" aria-hidden="true">✉</span>
+              <a href="mailto:ermalizeqo@gmail.com">ermalizeqo@gmail.com</a>
+              <button class="copy-email" type="button" aria-label="Copier l'adresse e-mail" title="Copier l'adresse e-mail" data-copy-email="ermalizeqo@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"></path></svg>
+              </button>
+              <span class="copy-feedback" aria-live="polite"></span>
+            </div>
+            <div class="contact-detail"><span class="contact-detail-icon" aria-hidden="true">⌘</span><a href="https://github.com/ErmalZeqo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+            <div class="contact-detail"><span class="contact-detail-icon" aria-hidden="true">in</span><a href="https://www.linkedin.com/in/ermal-z/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+            <div class="contact-detail"><span class="contact-detail-icon" aria-hidden="true">⌖</span><span>Île-de-France · Disponible dès septembre 2027</span></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 Z.E. — Tous droits réservés.</p>
-    </div>
-  </footer>
+  <footer><div class="container footer-inner"><p>© 2026 Ermal ZEQO — Tous droits réservés.</p><a class="back-top" href="#top">Retour en haut <span aria-hidden="true">↑</span></a></div></footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navigation.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+      menuButton.textContent = isOpen ? '✕' : '☰';
+    });
+    navigation.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navigation.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+        menuButton.textContent = '☰';
+      });
+    });
+
+    const ctfCarousel = document.getElementById('ctf-carousel');
+    if (ctfCarousel) {
+      const ctfSlides = Array.from(ctfCarousel.querySelectorAll('[data-ctf-slide]'));
+      const ctfDots = Array.from(ctfCarousel.querySelectorAll('[data-ctf-go]'));
+      const ctfPrev = ctfCarousel.querySelector('[data-ctf-prev]');
+      const ctfNext = ctfCarousel.querySelector('[data-ctf-next]');
+      const ctfCounter = ctfCarousel.querySelector('[data-ctf-counter]');
+      let currentCtfSlide = 0;
+
+      const showCtfSlide = (nextIndex) => {
+        if (!ctfSlides.length) return;
+        currentCtfSlide = Math.max(0, Math.min(nextIndex, ctfSlides.length - 1));
+
+        ctfSlides.forEach((slide, index) => {
+          const isActive = index === currentCtfSlide;
+          slide.hidden = !isActive;
+          slide.classList.toggle('is-active', isActive);
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+
+        ctfDots.forEach((dot, index) => {
+          dot.setAttribute('aria-pressed', String(index === currentCtfSlide));
+        });
+
+        if (ctfCounter) {
+          ctfCounter.textContent = `${String(currentCtfSlide + 1).padStart(2, '0')} / ${String(ctfSlides.length).padStart(2, '0')}`;
+        }
+        if (ctfPrev) ctfPrev.disabled = currentCtfSlide === 0;
+        if (ctfNext) ctfNext.disabled = currentCtfSlide === ctfSlides.length - 1;
+      };
+
+      ctfPrev?.addEventListener('click', () => showCtfSlide(currentCtfSlide - 1));
+      ctfNext?.addEventListener('click', () => showCtfSlide(currentCtfSlide + 1));
+      ctfDots.forEach((dot) => {
+        dot.addEventListener('click', () => showCtfSlide(Number(dot.dataset.ctfGo)));
+      });
+      ctfCarousel.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showCtfSlide(currentCtfSlide - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showCtfSlide(currentCtfSlide + 1);
+        }
+      });
+      showCtfSlide(0);
+    }
+
+    const copyEmailButton = document.querySelector('[data-copy-email]');
+    if (copyEmailButton) {
+      copyEmailButton.addEventListener('click', async () => {
+        const email = copyEmailButton.dataset.copyEmail;
+        const feedback = copyEmailButton.parentElement.querySelector('.copy-feedback');
+        try {
+          await navigator.clipboard.writeText(email);
+          if (feedback) feedback.textContent = 'Copié';
+          copyEmailButton.setAttribute('aria-label', 'Adresse e-mail copiée');
+          window.setTimeout(() => {
+            if (feedback) feedback.textContent = '';
+            copyEmailButton.setAttribute('aria-label', "Copier l'adresse e-mail");
+          }, 1800);
+        } catch (error) {
+          if (feedback) feedback.textContent = email;
+        }
+      });
+    }
+
+    const certFilterButtons = document.querySelectorAll('[data-cert-filter]');
+    const certCards = document.querySelectorAll('[data-cert-card]');
+    const certEmptyState = document.getElementById('cert-empty-state');
+
+    certFilterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selectedCategory = button.dataset.certFilter;
+        let visibleCards = 0;
+
+        certFilterButtons.forEach((filterButton) => {
+          filterButton.setAttribute('aria-pressed', String(filterButton === button));
+        });
+
+        certCards.forEach((card) => {
+          const categories = card.dataset.categories.split(' ');
+          const isVisible = selectedCategory === 'all' || categories.includes(selectedCategory);
+          card.hidden = !isVisible;
+          if (isVisible) visibleCards += 1;
+        });
+
+        certEmptyState.hidden = visibleCards !== 0;
+      });
+    });
+  </script>
 </body>
 </html>
