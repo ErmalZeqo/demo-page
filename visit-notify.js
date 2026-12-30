@@ -14,11 +14,11 @@
 (() => {
   "use strict";
 
-  const VISIT_ENDPOINT = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/visit";
+  const VISIT_ENDPOINT = "https://ermal-portfolio-notifications.ermalizeqo.workers.dev/visit";
   const SESSION_KEY = "ermal_portfolio_visit_notified";
 
   // Ne rien envoyer tant que le Worker n'est pas configuré.
-  if (!VISIT_ENDPOINT || VISIT_ENDPOINT.includes("YOUR-WORKER-NAME")) return;
+  if (!VISIT_ENDPOINT || VISIT_ENDPOINT.includes("https://ermal-portfolio-notifications.ermalizeqo.workers.dev/visit")) return;
 
   // Respecter la préférence Do Not Track lorsqu'elle est activée.
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
